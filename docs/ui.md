@@ -12,7 +12,7 @@ Trạng thái: **đang chỉnh, chưa duyệt** (cập nhật 29/12/2026).
 | --- | --- | --- |
 | `Main.dc.html` | Nhập chi tiêu | F1 |
 | `Thang.dc.html` | Tháng: tổng từng ngày, chạm để xem chi tiết | F2 |
-| `TongKet.dc.html` | Tổng kết, sửa thu nhập tại chỗ | F6 |
+| `TongKet.dc.html` | Tổng kết | F6 |
 | `Them.dc.html` | Menu Thêm | |
 | `CoDinh.dc.html` | Khoản cố định | F3 |
 | `DanhMuc.dc.html` | Danh mục | F4 |
@@ -25,8 +25,5 @@ Phông Be Vietnam Pro; nền `#f3f5f2`, chữ `#17201b`, màu chính `#0f6b52`, 
 
 ## Việc còn lại
 
-1. Người dùng duyệt UI. Duyệt xong mới sang thiết kế CSDL (`docs/database.md`).
-2. Chưa trả lời: có bỏ ô thu nhập ở màn "Thu nhập và ngân sách" không, vì màn Tổng kết đã sửa được.
-3. Chưa trả lời: danh mục tự thêm dùng chung một icon mặc định, hay cho chọn icon (ảnh hưởng CSDL).
-4. Cần xác nhận trước khi thiết kế CSDL: thu nhập là một số tổng mỗi tháng (spec F5.3 đang viết vậy).
-5. Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).
+1. Người dùng đang review UI. Duyệt xong mới sang thiết kế CSDL (`docs/database.md`).
+2. Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).

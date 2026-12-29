@@ -20,12 +20,7 @@
 <sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:32px 14px;text-align:center;color:#4d5a53">Tháng này chưa có khoản chi để tổng kết.</div></sc-if>
 <sc-if value="{{ some }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:14px">
 <div style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:14px;display:flex;flex-direction:column;gap:8px">
-<sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Thu nhập</span><span style="display:flex;align-items:center;gap:10px"><strong>{{ income }}</strong><button type="button" onClick="{{ startEdit }}" style="min-height:44px;padding:8px 14px;border:1px solid #0f6b52;border-radius:10px;background:#fff;color:#0f6b52;font:inherit;font-size:15px;font-weight:600;cursor:pointer" aria-label="{{ editLabel }}" title="{{ editLabel }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="{{ editIcon }}"></path></svg></button></span></div></sc-if>
-<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><form onSubmit="{{ saveIncome }}" style="display:flex;flex-direction:column;gap:6px">
-<div style="display:flex;align-items:flex-end;gap:8px"><label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4d5a53;flex:1;min-width:0">Thu nhập (nghìn đồng)<input inputmode="decimal" value="{{ draft }}" onChange="{{ onDraft }}" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a958f;border-radius:10px;background:#fff;color:#17201b;font:inherit;font-size:16px"></label><button type="submit" style="min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:#0f6b52;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer" aria-label="Lưu" title="Lưu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg></button></div>
-<span style="color:#4d5a53;font-size:14px;color:{{ draftColor }}">{{ draftPreview }}</span>
-<sc-if value="{{ incomeErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:#c5161d;font-size:14px;font-weight:600">{{ incomeErr }}</span></sc-if>
-</form></sc-if>
+<div style="display:flex;justify-content:space-between;gap:8px"><span>Thu nhập</span><strong>{{ income }}</strong></div>
 <div style="display:flex;justify-content:space-between"><span>Tổng chi</span><strong>{{ total }}</strong></div>
 <sc-if value="{{ hasIncome }}" hint-placeholder-val="{{ true }}"><div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #dde2de;padding-top:8px"><span>Số dư</span><strong style="font-size:26px;color:{{ balanceColor }}">{{ balance }}</strong></div></sc-if>
 </div>
@@ -70,15 +65,14 @@ const BUDGET = [3500000, 3000000, 2000000, 500000, 220000, 200000, 500000, null]
 const INCOME = 15000000;
 
 class Component extends DCLogic {
-  state = { m: 11, saved: INCOME, draft: null, err: '' };
+  state = { m: 11 };
   renderVals() {
     const s = this.state;
     const view = this.state.view || this.props.state || 'bình thường';
     const loading = view === 'đang tải', failed = view === 'lỗi', empty = view === 'rỗng' || this.state.m !== 11, ok = !loading && !failed;
     const retry = () => this.setState({ view: 'bình thường' });
     const total = DATA.reduce((t, x) => t + x.amount, 0);
-    const saved = view === 'chưa nhập thu nhập' && s.saved === INCOME ? null : s.saved;
-    const hasIncome = saved !== null;
+    const hasIncome = view !== 'chưa nhập thu nhập';
     const rows = CATS.map((name, i) => {
       const spent = DATA.filter((x) => x.cat === i).reduce((t, x) => t + x.amount, 0);
       const b = BUDGET[i];
@@ -92,18 +86,8 @@ class Component extends DCLogic {
       loading, failed, retry, monthLabel: 'Tháng ' + ((s.m % 12) + 1) + '/' + (2026 + Math.floor(s.m / 12)),
       prev: () => this.setState({ m: s.m - 1 }), next: () => this.setState({ m: s.m + 1 }),
       none: ok && empty, some: ok && !empty, rows, total: money(total),
-      hasIncome, income: hasIncome ? money(saved) : 'Chưa nhập thu nhập',
-      viewing: s.draft === null, editing: s.draft !== null, editLabel: hasIncome ? 'Sửa thu nhập' : 'Nhập thu nhập', editIcon: hasIncome ? 'M4 20h4L19 9l-4-4L4 16v4z M14 6l4 4' : 'M12 5v14 M5 12h14',
-      draft: s.draft === null ? '' : s.draft, draftPreview: preview(s.draft || ''), draftColor: tone(s.draft || ''), incomeErr: s.err,
-      startEdit: () => this.setState({ draft: hasIncome ? toInput(saved) : '', err: '' }),
-      onDraft: (e) => this.setState({ draft: digits(e.target.value), err: '' }),
-      saveIncome: (e) => {
-        e.preventDefault();
-        const v = parse(s.draft);
-        if (!v) { this.setState({ err: 'Nhập số tiền lớn hơn 0, tối đa 1.000.000 (nghìn đồng).' }); return; }
-        this.setState({ saved: v, draft: null, err: '' });
-      },
-      balance: (saved < total ? '−' : '') + money(Math.abs(saved - total)), balanceColor: saved < total ? '#c5161d' : '#0f6b52'
+      hasIncome, income: hasIncome ? money(INCOME) : 'Chưa nhập thu nhập',
+      balance: (INCOME < total ? '−' : '') + money(Math.abs(INCOME - total)), balanceColor: INCOME < total ? '#c5161d' : '#0f6b52'
     };
   }
 }
