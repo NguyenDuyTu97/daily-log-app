@@ -53,11 +53,12 @@ Quy tắc chung:
 
 > Tôi muốn xem lại các khoản trong tháng và sửa khoản ghi nhầm.
 
-- **F2.1** Danh sách nhóm theo ngày, mới nhất ở trên, có tổng từng ngày và tổng cả tháng.
+- **F2.1** Màn tháng có tổng cả tháng và danh sách các ngày có chi, mới nhất ở trên. Mỗi dòng chỉ hiện ngày và tổng của ngày, không hiện từng khoản.
 - **F2.2** Chuyển được sang tháng trước và tháng sau. Khoản ngày 31/1 lúc 23:30 giờ Việt Nam thuộc tháng 1.
 - **F2.3** Sửa được mọi trường, kiểm tra dữ liệu như F1.
 - **F2.4** Đổi ngày sang tháng khác thì khoản chuyển sang tháng đó và tổng của cả hai tháng đều đúng.
 - **F2.5** Xoá phải qua bước xác nhận.
+- **F2.6** Chạm vào một ngày thì mở màn chi tiết gồm các khoản và tổng của ngày đó. Sửa, xoá thực hiện ở màn này. Quay lại thì về đúng tháng đang xem, tổng đã cập nhật.
 
 ### F3. Khoản cố định
 
