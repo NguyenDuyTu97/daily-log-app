@@ -18,7 +18,6 @@ App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại
 | Người dùng | Vài người, mỗi người một sổ riêng |
 | Danh mục ban đầu | Theo file Excel đang dùng: Tiền nhà; Tiền ăn; Tiền gửi về; Tiền điện ở nhà; Tiền đăng ký mạng; Tiền quỹ bộ phận; Tiền cho AI agents; Tiền khác (xăng xe, cắt tóc…) |
 | G1. Đơn vị khi gõ số tiền | Nghìn đồng, áp dụng cho mọi ô tiền. Số đầy đủ hiện ngay dưới ô nhập |
-| G2. Tiền bỏ vào quỹ, tiết kiệm | Tính là chi. Rút quỹ ra tiêu thì ghi khoản chi như thường và cộng số rút vào thu nhập tháng đó |
 | G3. Buổi (sáng, trưa, tối) | Không bắt buộc, bỏ chọn được bằng một chạm |
 | G4. Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
 | G5. Thêm người dùng | Chủ app mời qua email từ trang quản trị Supabase. Không có màn mời trong app, không có trang đăng ký |
