@@ -1,6 +1,6 @@
 # Spec: web app quản lý chi tiêu cá nhân
 
-Trạng thái: **bản nháp, chờ duyệt**. Chưa sang bước thiết kế khi file này chưa được duyệt.
+Trạng thái: **đã duyệt ngày 29/12/2026**. Bước tiếp theo: thiết kế UI.
 
 ## 1. Bối cảnh
 
@@ -17,25 +17,19 @@ App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại
 | Tổng kết tháng | Theo danh mục, so với ngân sách, thu trừ chi |
 | Người dùng | Vài người, mỗi người một sổ riêng |
 | Danh mục ban đầu | Ăn uống; Nhà & điện nước mạng; Đi lại; Mua sắm; Quỹ & tiết kiệm; Khác |
-
-### Giả định cần duyệt
-
-Những điểm này chưa được hỏi. Spec bên dưới đang viết theo cột "Đang chọn".
-
-| # | Vấn đề | Đang chọn |
-| --- | --- | --- |
-| G1 | Đơn vị khi gõ số tiền | Nghìn đồng: gõ `45` là 45.000đ. Số đầy đủ hiện ngay dưới ô nhập |
-| G2 | Tiền bỏ vào quỹ, tiết kiệm | Tính là chi, nên làm giảm số dư tháng |
-| G3 | Buổi (sáng, trưa, chiều, tối) | Không bắt buộc |
-| G4 | Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
-| G5 | Thêm người dùng | Chủ app mời qua email, không có trang đăng ký |
-| G6 | Mất mạng khi đang nhập | Báo lỗi và giữ nội dung trên form, chưa hỗ trợ ghi offline |
+| G1. Đơn vị khi gõ số tiền | Nghìn đồng, áp dụng cho mọi ô tiền. Số đầy đủ hiện ngay dưới ô nhập |
+| G2. Tiền bỏ vào quỹ, tiết kiệm | Tính là chi. Rút quỹ ra tiêu thì ghi khoản chi như thường và cộng số rút vào thu nhập tháng đó |
+| G3. Buổi (sáng, trưa, chiều, tối) | Không bắt buộc, bỏ chọn được bằng một chạm |
+| G4. Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
+| G5. Thêm người dùng | Chủ app mời qua email từ trang quản trị Supabase. Không có màn mời trong app, không có trang đăng ký |
+| G6. Mất mạng khi đang nhập | Báo lỗi và giữ nội dung trên form, chưa hỗ trợ ghi offline |
 
 ## 2. Bản đầu
 
 Quy tắc chung:
 
 - Số tiền lưu bằng số nguyên, đơn vị đồng, lớn hơn 0 và không quá 1.000.000.000.
+- Mọi ô nhập tiền (khoản chi, ngân sách, thu nhập, khoản cố định) gõ theo nghìn đồng và hiện số đầy đủ ngay dưới ô. Dấu chấm chỉ để tách hàng nghìn, dấu phẩy là phần lẻ, tối đa 3 chữ số. *(G1)*
 - Ngày và tháng tính theo múi giờ `Asia/Ho_Chi_Minh`, bất kể múi giờ của máy chủ.
 - Mọi màn hình dùng được ở bề ngang 360px, không phải cuộn ngang.
 - Màn có dữ liệu phải có đủ trạng thái rỗng, đang tải và lỗi.
@@ -46,10 +40,10 @@ Quy tắc chung:
 
 - **F1.1** Form có ngày, buổi, nội dung, số tiền, danh mục. Bắt buộc: ngày, nội dung, số tiền, danh mục.
 - **F1.2** Mở form thì ngày là hôm nay và con trỏ ở ô nội dung.
-- **F1.3** Lưu xong, form giữ ngày, buổi, danh mục; xoá nội dung và số tiền; con trỏ về ô nội dung.
+- **F1.3** Lưu xong, form giữ ngày, buổi, danh mục; xoá nội dung và số tiền; con trỏ về ô nội dung. Buổi đang chọn bỏ được bằng một chạm. *(G3)*
 - **F1.4** Dưới form có danh sách và tổng tiền của ngày đang chọn, cập nhật ngay sau khi lưu.
-- **F1.5** Gõ `45` thì hiện và lưu 45.000đ; gõ `1.250` thì hiện và lưu 1.250.000đ. *(G1)*
-- **F1.6** Số tiền trống, bằng 0, âm, không phải số hoặc quá giới hạn thì không lưu và báo lỗi ngay tại ô.
+- **F1.5** Gõ `45` thì hiện và lưu 45.000đ; gõ `1.250` thì hiện và lưu 1.250.000đ; gõ `12,5` thì hiện và lưu 12.500đ. *(G1)*
+- **F1.6** Số tiền trống, bằng 0, âm, không phải số, sai định dạng (ví dụ `1.25`, `12,3456`) hoặc quá giới hạn thì không lưu và báo lỗi ngay tại ô.
 - **F1.7** Bấm Lưu hai lần liên tiếp chỉ tạo một khoản.
 - **F1.8** Lưu thất bại thì báo lỗi và giữ nguyên nội dung đã nhập. Thử lại không tạo khoản trùng.
 - **F1.9** Khi đã quen form, nhập một khoản trong dưới 10 giây (đo bằng tay trên điện thoại).
@@ -106,7 +100,7 @@ Quy tắc chung:
 > Mỗi người chỉ thấy sổ của mình.
 
 - **F7.1** Đăng nhập, đăng xuất và đặt lại mật khẩu qua email.
-- **F7.2** Chỉ người được mời mới có tài khoản. *(G5)*
+- **F7.2** Chỉ người được chủ app mời qua email mới có tài khoản; app không có trang đăng ký. *(G5)*
 - **F7.3** Chưa đăng nhập mà mở trang bên trong thì bị chuyển về trang đăng nhập.
 - **F7.4** Tài khoản A không đọc, sửa, xoá được dữ liệu của B, kể cả khi gọi thẳng API với id của B. Quyền được chặn ở database bằng RLS.
 - **F7.5** A không tạo được khoản chi, ngân sách hay mẫu cố định trỏ tới danh mục của B.
