@@ -1,0 +1,36 @@
+# CLAUDE.md
+
+Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại. Giao tiếp và viết tài liệu bằng tiếng Việt.
+
+## Tài liệu
+
+Đọc phần liên quan trước khi làm:
+
+- `docs/spec.md`: yêu cầu, tiêu chí nghiệm thu (mã F1.1, F1.2...)
+- `docs/database.md`: thiết kế CSDL (chưa có)
+- `docs/design.md`: thiết kế chi tiết (chưa có)
+- `docs/ai-log.md`: những lỗi AI đã mắc
+
+## Quy trình
+
+- Thứ tự: spec → UI → CSDL → thiết kế chi tiết → code. Chỉ sang bước sau khi người dùng đã duyệt bước trước.
+- Mỗi lần làm một chức năng, chạy được từ UI xuống database.
+- Trước khi code: đưa kế hoạch và chờ duyệt.
+- Viết test từ tiêu chí nghiệm thu trong spec, không viết từ code đã có. Ghi mã tiêu chí vào tên test.
+- Sửa lỗi: viết test tái hiện trước, rồi mới sửa.
+- Đổi chức năng thì cập nhật spec và thiết kế trong cùng thay đổi.
+
+## Kỹ thuật
+
+Stack dự kiến: Next.js, TypeScript strict, Supabase, Tailwind, ESLint, Vitest, Playwright. Chưa dựng nên chưa có lệnh chạy; bổ sung lệnh vào đây khi dựng nền.
+
+- Tiền là số nguyên, đơn vị đồng. Không dùng số thực.
+- Ngày chi là kiểu ngày, không kèm giờ. "Hôm nay" tính theo `Asia/Ho_Chi_Minh`.
+- Mọi bảng chứa dữ liệu người dùng phải bật RLS.
+
+## Không được
+
+- Commit mật khẩu, API key hoặc file `.env`.
+- Đưa dữ liệu chi tiêu, thu nhập thật vào repo, test hay log. Chỉ dùng dữ liệu mẫu.
+- Thêm thư viện khi chưa hỏi.
+- Bỏ qua hoặc tắt test để CI xanh.

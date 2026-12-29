@@ -1,0 +1,130 @@
+# Spec: web app quản lý chi tiêu cá nhân
+
+Trạng thái: **bản nháp, chờ duyệt**. Chưa sang bước thiết kế khi file này chưa được duyệt.
+
+## 1. Bối cảnh
+
+App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại vào cuối ngày và ghi dồn các khoản trong ngày. Cuối tháng họ xem tiền đi vào đâu, có vượt ngân sách không và còn dư bao nhiêu.
+
+### Đã chốt
+
+| Vấn đề | Quyết định |
+| --- | --- |
+| Phạm vi bản đầu | Chỉ chi tiêu, chưa có nhật ký thói quen |
+| Cách ghi | Cuối ngày, nhiều khoản liên tiếp |
+| Khoản cố định | App gợi ý mỗi tháng, người dùng xác nhận mới ghi |
+| Khoản 0 đồng | Không lưu |
+| Tổng kết tháng | Theo danh mục, so với ngân sách, thu trừ chi |
+| Người dùng | Vài người, mỗi người một sổ riêng |
+| Danh mục ban đầu | Ăn uống; Nhà & điện nước mạng; Đi lại; Mua sắm; Quỹ & tiết kiệm; Khác |
+
+### Giả định cần duyệt
+
+Những điểm này chưa được hỏi. Spec bên dưới đang viết theo cột "Đang chọn".
+
+| # | Vấn đề | Đang chọn |
+| --- | --- | --- |
+| G1 | Đơn vị khi gõ số tiền | Nghìn đồng: gõ `45` là 45.000đ. Số đầy đủ hiện ngay dưới ô nhập |
+| G2 | Tiền bỏ vào quỹ, tiết kiệm | Tính là chi, nên làm giảm số dư tháng |
+| G3 | Buổi (sáng, trưa, chiều, tối) | Không bắt buộc |
+| G4 | Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
+| G5 | Thêm người dùng | Chủ app mời qua email, không có trang đăng ký |
+| G6 | Mất mạng khi đang nhập | Báo lỗi và giữ nội dung trên form, chưa hỗ trợ ghi offline |
+
+## 2. Bản đầu
+
+Quy tắc chung:
+
+- Số tiền lưu bằng số nguyên, đơn vị đồng, lớn hơn 0 và không quá 1.000.000.000.
+- Ngày và tháng tính theo múi giờ `Asia/Ho_Chi_Minh`, bất kể múi giờ của máy chủ.
+- Mọi màn hình dùng được ở bề ngang 360px, không phải cuộn ngang.
+- Màn có dữ liệu phải có đủ trạng thái rỗng, đang tải và lỗi.
+
+### F1. Nhập chi tiêu
+
+> Cuối ngày, tôi muốn nhập liên tiếp các khoản đã chi mà không phải mở lại form.
+
+- **F1.1** Form có ngày, buổi, nội dung, số tiền, danh mục. Bắt buộc: ngày, nội dung, số tiền, danh mục.
+- **F1.2** Mở form thì ngày là hôm nay và con trỏ ở ô nội dung.
+- **F1.3** Lưu xong, form giữ ngày, buổi, danh mục; xoá nội dung và số tiền; con trỏ về ô nội dung.
+- **F1.4** Dưới form có danh sách và tổng tiền của ngày đang chọn, cập nhật ngay sau khi lưu.
+- **F1.5** Gõ `45` thì hiện và lưu 45.000đ; gõ `1.250` thì hiện và lưu 1.250.000đ. *(G1)*
+- **F1.6** Số tiền trống, bằng 0, âm, không phải số hoặc quá giới hạn thì không lưu và báo lỗi ngay tại ô.
+- **F1.7** Bấm Lưu hai lần liên tiếp chỉ tạo một khoản.
+- **F1.8** Lưu thất bại thì báo lỗi và giữ nguyên nội dung đã nhập. Thử lại không tạo khoản trùng.
+- **F1.9** Khi đã quen form, nhập một khoản trong dưới 10 giây (đo bằng tay trên điện thoại).
+
+### F2. Xem, sửa, xoá theo tháng
+
+> Tôi muốn xem lại các khoản trong tháng và sửa khoản ghi nhầm.
+
+- **F2.1** Danh sách nhóm theo ngày, mới nhất ở trên, có tổng từng ngày và tổng cả tháng.
+- **F2.2** Chuyển được sang tháng trước và tháng sau. Khoản ngày 31/1 lúc 23:30 giờ Việt Nam thuộc tháng 1.
+- **F2.3** Sửa được mọi trường, kiểm tra dữ liệu như F1.
+- **F2.4** Đổi ngày sang tháng khác thì khoản chuyển sang tháng đó và tổng của cả hai tháng đều đúng.
+- **F2.5** Xoá phải qua bước xác nhận.
+
+### F3. Khoản cố định
+
+> Đầu tháng, tôi muốn thêm nhanh tiền nhà, mạng, quỹ mà không gõ lại.
+
+- **F3.1** Tạo, sửa, xoá được mẫu khoản cố định: nội dung, danh mục, số tiền mặc định.
+- **F3.2** Mỗi tháng, app liệt kê các mẫu chưa ghi. Số tiền gợi ý lấy từ lần ghi gần nhất, chưa có thì lấy mặc định.
+- **F3.3** Sửa được ngày và số tiền trước khi xác nhận. Chỉ khi xác nhận mới tạo khoản chi.
+- **F3.4** Mỗi mẫu ghi tối đa một lần mỗi tháng. Xoá khoản đã ghi thì mẫu hiện lại trong gợi ý.
+- **F3.5** Bỏ qua được một mẫu trong tháng này, tháng sau vẫn gợi ý.
+- **F3.6** Sửa hoặc xoá mẫu không làm đổi các khoản đã ghi.
+
+### F4. Danh mục
+
+> Tôi muốn chỉnh danh mục theo cách chia của mình.
+
+- **F4.1** Tài khoản mới có sẵn 6 danh mục ban đầu.
+- **F4.2** Thêm và đổi tên được. Không cho trùng tên, không phân biệt hoa thường.
+- **F4.3** Không xoá được danh mục đang được khoản chi, ngân sách hoặc mẫu cố định sử dụng; app nêu lý do.
+
+### F5. Ngân sách và thu nhập
+
+> Tôi muốn đặt mức chi cho từng danh mục và ghi thu nhập của tháng.
+
+- **F5.1** Đặt ngân sách cho từng danh mục theo tháng. Danh mục có thể không có ngân sách.
+- **F5.2** Nút chép từ tháng trước chỉ điền danh mục đang trống, không ghi đè số đã đặt. *(G4)*
+- **F5.3** Mỗi tháng có một số tổng thu nhập, sửa được.
+
+### F6. Tổng kết tháng
+
+> Cuối tháng, tôi muốn biết tiền đi đâu, có vượt không và còn dư bao nhiêu.
+
+- **F6.1** Mỗi danh mục hiện tổng chi và tỷ lệ phần trăm. Tổng các danh mục bằng tổng tháng ở F2.
+- **F6.2** Danh mục có ngân sách hiện số còn lại hoặc số vượt. Ví dụ ngân sách 3.000.000đ, chi 3.200.000đ thì hiện "Vượt 200.000đ".
+- **F6.3** Danh mục không có ngân sách hiện "Chưa đặt", không coi là ngân sách 0 đồng.
+- **F6.4** Số dư bằng thu nhập trừ tổng chi, có thể âm. Chưa nhập thu nhập thì hiện "Chưa nhập thu nhập", không hiện số dư.
+- **F6.5** Tháng không có khoản chi thì hiện trạng thái rỗng, không lỗi chia cho 0.
+
+### F7. Tài khoản và quyền riêng tư
+
+> Mỗi người chỉ thấy sổ của mình.
+
+- **F7.1** Đăng nhập, đăng xuất và đặt lại mật khẩu qua email.
+- **F7.2** Chỉ người được mời mới có tài khoản. *(G5)*
+- **F7.3** Chưa đăng nhập mà mở trang bên trong thì bị chuyển về trang đăng nhập.
+- **F7.4** Tài khoản A không đọc, sửa, xoá được dữ liệu của B, kể cả khi gọi thẳng API với id của B. Quyền được chặn ở database bằng RLS.
+- **F7.5** A không tạo được khoản chi, ngân sách hay mẫu cố định trỏ tới danh mục của B.
+
+## 3. Bản sau
+
+Theo thứ tự làm:
+
+1. Nhật ký ngày: đi làm hay nghỉ, thói quen.
+2. Import Excel. Bỏ qua dòng 0 đồng và báo số dòng đã bỏ. Tổng tháng sau import phải khớp file gốc, gồm cả điện, mạng, quỹ ở bảng đầu mục.
+3. Nhập bằng câu tự nhiên, ví dụ "trưa bún bò 45k". Người dùng xem lại trước khi lưu.
+4. So sánh với tháng trước.
+
+## 4. Không làm
+
+- Sổ dùng chung nhiều người.
+- Kết nối ngân hàng hoặc ví điện tử.
+- Nhiều loại tiền tệ.
+- Chụp hoá đơn.
+- Theo dõi nợ, đầu tư, số dư từng tài khoản.
+- App riêng trên App Store hay Google Play; chỉ làm web cài được dạng PWA.
