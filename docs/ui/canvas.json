@@ -1,0 +1,99 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-29T00:00:00Z"
+ },
+ "title": "Sổ chi tiêu: thiết kế UI",
+ "launch": {
+  "view": "focused",
+  "file": "Main.dc.html"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "Nhập",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Thang.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1200,
+   "title": "Tháng",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "TongKet.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1100,
+   "title": "Tổng kết",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Them.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Thêm",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "CoDinh.dc.html": {
+   "x": 0,
+   "y": 1620,
+   "w": 390,
+   "h": 1500,
+   "title": "Khoản cố định",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DanhMuc.dc.html": {
+   "x": 470,
+   "y": 1620,
+   "w": 390,
+   "h": 900,
+   "title": "Danh mục",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "NganSach.dc.html": {
+   "x": 940,
+   "y": 1620,
+   "w": 390,
+   "h": 1200,
+   "title": "Thu nhập, ngân sách",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "DangNhap.dc.html": {
+   "x": 1410,
+   "y": 1620,
+   "w": 390,
+   "h": 844,
+   "title": "Đăng nhập",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Thang.dc.html",
+  "TongKet.dc.html",
+  "Them.dc.html",
+  "CoDinh.dc.html",
+  "DanhMuc.dc.html",
+  "NganSach.dc.html",
+  "DangNhap.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Danh mục</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>body{margin:0;background:#f3f5f2}a{color:#0f6b52}a:hover{color:#0a4b39}</style>
+</helmet>
+<div style="box-sizing:border-box;width:100%;max-width:430px;margin:0 auto;min-height:900px;display:flex;flex-direction:column;background:#f3f5f2;color:#17201b;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.4">
+<main style="flex:1;display:flex;flex-direction:column;gap:14px;padding:16px">
+<a href="Them.dc.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M15 5l-7 7 7 7"></path></svg>Thêm</a><h1 style="margin:0;font-size:22px">Danh mục</h1>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:28px 14px;text-align:center;color:#4d5a53">Đang tải…</div></sc-if>
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div role="alert" style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:24px 14px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><span style="color:#c5161d;font-size:14px;font-weight:600">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</span><button type="button" onClick="{{ retry }}" style="min-height:44px;padding:8px 14px;border:1px solid #0f6b52;border-radius:10px;background:#fff;color:#0f6b52;font:inherit;font-size:15px;font-weight:600;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"></path></svg>Thử lại</button></div></sc-if>
+
+<sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf0ed"><span style="min-width:0">{{ r.name }}</span><div style="display:flex;gap:6px"><button type="button" onClick="{{ r.rename }}" style="min-height:44px;padding:8px 14px;border:1px solid #0f6b52;border-radius:10px;background:#fff;color:#0f6b52;font:inherit;font-size:15px;font-weight:600;cursor:pointer" aria-label="Đổi tên" title="Đổi tên"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 20h4L19 9l-4-4L4 16v4z M14 6l4 4"></path></svg></button><button type="button" onClick="{{ r.remove }}" style="min-height:44px;padding:8px 14px;border:1px solid #0f6b52;border-radius:10px;background:#fff;color:#0f6b52;font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-color:#c5161d;color:#c5161d" aria-label="Xoá" title="Xoá"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v5 M14 11v5"></path></svg></button></div></div></sc-for></div>
+<sc-if value="{{ blocked }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:12px;border-radius:10px;background:#fdeaea;color:#c5161d;font-size:14px;font-weight:600">{{ blocked }}</div></sc-if>
+<form onSubmit="{{ save }}" style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4d5a53">{{ formLabel }}<input value="{{ name }}" onChange="{{ onName }}" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a958f;border-radius:10px;background:#fff;color:#17201b;font:inherit;font-size:16px"></label>
+<sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:#c5161d;font-size:14px;font-weight:600">{{ err }}</span></sc-if>
+<button type="submit" style="min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:#0f6b52;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg>Lưu danh mục</button>
+</form>
+</div></sc-if>
+
+</main>
+<nav aria-label="Chính" style="position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid #dde2de"><a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M12 5v14 M5 12h14"></path></svg>Nhập</a><a href="Thang.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"></path></svg>Tháng</a><a href="TongKet.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M5 20V11 M12 20V4 M19 20v-6"></path></svg>Tổng kết</a><a href="Them.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:700;color:#0f6b52;border-top:3px solid #0f6b52"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg>Thêm</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 900}, "state": {"editor": "enum", "options": ["bình thường", "đang tải", "lỗi"], "default": "bình thường"}}'>
+
+const CATS = ['Tiền nhà','Tiền ăn','Tiền gửi về','Tiền điện ở nhà','Tiền đăng ký mạng','Tiền quỹ bộ phận','Tiền cho AI agents','Tiền khác (xăng xe, cắt tóc…)'];
+const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
+// Gõ theo nghìn đồng: 45 → 45.000; 1.250 → 1.250.000; 12,5 → 12.500
+const parse = (t) => {
+  const s = String(t).trim();
+  if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d{1,3})?$/.test(s)) return null;
+  const p = s.replace(/\./g, '').split(',');
+  const v = Number(p[0]) * 1000 + Number(((p[1] || '') + '000').slice(0, 3));
+  return v > 0 && v <= 1000000000 ? v : null;
+};
+const toInput = (v) => {
+  const a = String(Math.floor(v / 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const r = v % 1000;
+  return r ? a + ',' + String(r).padStart(3, '0').replace(/0+$/, '') : a;
+};
+const preview = (t) => !String(t).trim() ? 'Đơn vị: nghìn đồng' : (parse(t) ? '= ' + money(parse(t)) : 'Số tiền chưa đúng');
+const CAT_ICONS = ['M3 11l9-7 9 7v9H3z', 'M7 3v18 M4 3v5a3 3 0 0 0 6 0V3 M17 21V3c-3 2-4 6-3 10h3', 'M21 3L3 10l7 3 3 7z', 'M13 2L5 14h6l-1 8 9-13h-6z',
+  'M2 9a15 15 0 0 1 20 0 M5.5 13a10 10 0 0 1 13 0 M9 16.5a5 5 0 0 1 6 0 M12 20h.01', 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M3 20a6 6 0 0 1 12 0 M16 4a3.5 3.5 0 0 1 0 7 M18 14a6 6 0 0 1 3 6',
+  'M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4', 'M5 12h.01 M12 12h.01 M19 12h.01'];
+const PART_ICONS = { 'Sáng': 'M3 19h18 M7 19a5 5 0 0 1 10 0 M12 6v4 M5 11l2 2 M19 11l-2 2', 'Trưa': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M19 5l-1.5 1.5 M6.5 17.5L5 19', 'Tối': 'M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z' };
+const digits = (t) => t.replace(/[^\d.,]/g, '');
+const tone = (t) => String(t).trim() && !parse(t) ? '#c5161d' : '#4d5a53';
+const chip = (on) => 'min-height:44px;padding:8px 14px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;border:1px solid ' + (on ? '#0f6b52;background:#0f6b52;color:#fff;font-weight:600' : '#8a958f;background:#fff;color:#17201b');
+
+class Component extends DCLogic {
+  state = { list: CATS.map((n, i) => ({ id: i, name: n, used: i < 7 })), name: '', id: null, err: '', blocked: '' };
+  renderVals() {
+    const s = this.state;
+    const view = this.state.view || this.props.state || 'bình thường';
+    const loading = view === 'đang tải', failed = view === 'lỗi', empty = view === 'rỗng', ok = !loading && !failed;
+    const retry = () => this.setState({ view: 'bình thường' });
+    return {
+      loading, failed, retry, ok, name: s.name, err: s.err, blocked: s.blocked,
+      formLabel: s.id === null ? 'Thêm danh mục' : 'Đổi tên danh mục',
+      onName: (e) => this.setState({ name: e.target.value, err: '' }),
+      rows: s.list.map((c) => ({ name: c.name,
+        rename: () => this.setState({ id: c.id, name: c.name, err: '', blocked: '' }),
+        remove: () => c.used ? this.setState({ blocked: 'Không xoá được “' + c.name + '” vì đang có khoản chi, ngân sách hoặc mẫu cố định dùng danh mục này.' }) : this.setState({ list: s.list.filter((x) => x.id !== c.id), blocked: '' }) })),
+      save: (e) => {
+        e.preventDefault();
+        const n = s.name.trim();
+        if (!n) { this.setState({ err: 'Nhập tên danh mục.' }); return; }
+        if (s.list.some((x) => x.id !== s.id && x.name.toLocaleLowerCase('vi') === n.toLocaleLowerCase('vi'))) { this.setState({ err: 'Đã có danh mục tên này.' }); return; }
+        const list = s.id === null ? [...s.list, { id: Date.now(), name: n, used: false }] : s.list.map((x) => x.id === s.id ? { ...x, name: n } : x);
+        this.setState({ list, name: '', id: null, err: '' });
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

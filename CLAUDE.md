@@ -7,6 +7,7 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 Đọc phần liên quan trước khi làm:
 
 - `docs/spec.md`: yêu cầu, tiêu chí nghiệm thu (mã F1.1, F1.2...)
+- `docs/ui.md`: thiết kế UI và việc còn dở
 - `docs/database.md`: thiết kế CSDL (chưa có)
 - `docs/design.md`: thiết kế chi tiết (chưa có)
 - `docs/ai-log.md`: những lỗi AI đã mắc
