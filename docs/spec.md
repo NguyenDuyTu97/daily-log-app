@@ -31,6 +31,7 @@ Quy tắc chung:
 - Mọi ô nhập tiền (khoản chi, ngân sách, thu nhập, khoản cố định) gõ theo nghìn đồng và hiện số đầy đủ ngay dưới ô. Dấu chấm chỉ để tách hàng nghìn, dấu phẩy là phần lẻ, tối đa 3 chữ số. *(G1)*
 - Ô nhập tiền chỉ nhận chữ số, dấu chấm và dấu phẩy; ký tự khác gõ vào bị bỏ.
 - Thông báo lỗi hiển thị màu đỏ.
+- Mọi nút có biểu tượng tương ứng. Nút hành động nhỏ (sửa, lưu thu nhập, xoá, đổi tên, chuyển tháng) chỉ hiện biểu tượng và có nhãn cho trình đọc màn hình; nút khác hiện biểu tượng kèm chữ.
 - Ngày và tháng tính theo múi giờ `Asia/Ho_Chi_Minh`, bất kể múi giờ của máy chủ.
 - Mọi màn hình dùng được ở bề ngang 360px, không phải cuộn ngang.
 - Màn có dữ liệu phải có đủ trạng thái rỗng, đang tải và lỗi.
@@ -94,7 +95,7 @@ Quy tắc chung:
 - **F6.1** Mỗi danh mục hiện tổng chi và tỷ lệ phần trăm. Tổng các danh mục bằng tổng tháng ở F2.
 - **F6.2** Danh mục có ngân sách hiện số còn lại hoặc số vượt. Ví dụ ngân sách 3.000.000đ, chi 3.200.000đ thì hiện "Vượt 200.000đ".
 - **F6.3** Danh mục không có ngân sách hiện "Chưa đặt", không coi là ngân sách 0 đồng.
-- **F6.4** Số dư bằng thu nhập trừ tổng chi, có thể âm. Chưa nhập thu nhập thì hiện "Chưa nhập thu nhập", không hiện số dư. Ở màn tổng kết, thu nhập hiện dạng chữ; bấm Sửa thì thành ô nhập và nút thành Lưu; lưu xong trở lại dạng chữ, số dư cập nhật ngay.
+- **F6.4** Số dư bằng thu nhập trừ tổng chi, có thể âm. Chưa nhập thu nhập thì hiện "Chưa nhập thu nhập", không hiện số dư. Ở màn tổng kết, thu nhập hiện dạng chữ; bấm biểu tượng sửa thì thành ô nhập và biểu tượng đổi thành lưu; lưu xong trở lại dạng chữ, số dư cập nhật ngay.
 - **F6.5** Tháng không có khoản chi thì hiện trạng thái rỗng, không lỗi chia cho 0.
 
 ### F7. Tài khoản và quyền riêng tư
