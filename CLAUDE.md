@@ -16,6 +16,7 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 - Thứ tự: spec → UI → CSDL → thiết kế chi tiết → code. Chỉ sang bước sau khi người dùng đã duyệt bước trước.
 - Mỗi lần làm một chức năng, chạy được từ UI xuống database.
 - Trước khi code: đưa kế hoạch và chờ duyệt.
+- Mục "Đã chốt" chỉ ghi điều người dùng đã nói hoặc đã duyệt. Điều tự đề xuất thì ghi là giả định. Cần dữ liệu từ file của người dùng thì hỏi, không tự đoán.
 - Viết test từ tiêu chí nghiệm thu trong spec, không viết từ code đã có. Ghi mã tiêu chí vào tên test.
 - Sửa lỗi: viết test tái hiện trước, rồi mới sửa.
 - Đổi chức năng thì cập nhật spec và thiết kế trong cùng thay đổi.

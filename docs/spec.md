@@ -16,7 +16,7 @@ App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại
 | Khoản 0 đồng | Không lưu |
 | Tổng kết tháng | Theo danh mục, so với ngân sách, thu trừ chi |
 | Người dùng | Vài người, mỗi người một sổ riêng |
-| Danh mục ban đầu | Ăn uống; Nhà & điện nước mạng; Đi lại; Mua sắm; Quỹ & tiết kiệm; Khác |
+| Danh mục ban đầu | Theo file Excel đang dùng: Tiền nhà; Tiền ăn; Tiền gửi về; Tiền điện ở nhà; Tiền đăng ký mạng; Tiền quỹ bộ phận; Tiền cho AI agents; Tiền khác (xăng xe, cắt tóc…) |
 | G1. Đơn vị khi gõ số tiền | Nghìn đồng, áp dụng cho mọi ô tiền. Số đầy đủ hiện ngay dưới ô nhập |
 | G2. Tiền bỏ vào quỹ, tiết kiệm | Tính là chi. Rút quỹ ra tiêu thì ghi khoản chi như thường và cộng số rút vào thu nhập tháng đó |
 | G3. Buổi (sáng, trưa, chiều, tối) | Không bắt buộc, bỏ chọn được bằng một chạm |
@@ -73,7 +73,7 @@ Quy tắc chung:
 
 > Tôi muốn chỉnh danh mục theo cách chia của mình.
 
-- **F4.1** Tài khoản mới có sẵn 6 danh mục ban đầu.
+- **F4.1** Tài khoản mới có sẵn 8 danh mục ban đầu.
 - **F4.2** Thêm và đổi tên được. Không cho trùng tên, không phân biệt hoa thường.
 - **F4.3** Không xoá được danh mục đang được khoản chi, ngân sách hoặc mẫu cố định sử dụng; app nêu lý do.
 
