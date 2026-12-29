@@ -19,7 +19,7 @@ App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại
 | Danh mục ban đầu | Theo file Excel đang dùng: Tiền nhà; Tiền ăn; Tiền gửi về; Tiền điện ở nhà; Tiền đăng ký mạng; Tiền quỹ bộ phận; Tiền cho AI agents; Tiền khác (xăng xe, cắt tóc…) |
 | G1. Đơn vị khi gõ số tiền | Nghìn đồng, áp dụng cho mọi ô tiền. Số đầy đủ hiện ngay dưới ô nhập |
 | G2. Tiền bỏ vào quỹ, tiết kiệm | Tính là chi. Rút quỹ ra tiêu thì ghi khoản chi như thường và cộng số rút vào thu nhập tháng đó |
-| G3. Buổi (sáng, trưa, chiều, tối) | Không bắt buộc, bỏ chọn được bằng một chạm |
+| G3. Buổi (sáng, trưa, tối) | Không bắt buộc, bỏ chọn được bằng một chạm |
 | G4. Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
 | G5. Thêm người dùng | Chủ app mời qua email từ trang quản trị Supabase. Không có màn mời trong app, không có trang đăng ký |
 | G6. Mất mạng khi đang nhập | Báo lỗi và giữ nội dung trên form, chưa hỗ trợ ghi offline |
@@ -30,6 +30,8 @@ Quy tắc chung:
 
 - Số tiền lưu bằng số nguyên, đơn vị đồng, lớn hơn 0 và không quá 1.000.000.000.
 - Mọi ô nhập tiền (khoản chi, ngân sách, thu nhập, khoản cố định) gõ theo nghìn đồng và hiện số đầy đủ ngay dưới ô. Dấu chấm chỉ để tách hàng nghìn, dấu phẩy là phần lẻ, tối đa 3 chữ số. *(G1)*
+- Ô nhập tiền chỉ nhận chữ số, dấu chấm và dấu phẩy; ký tự khác gõ vào bị bỏ.
+- Thông báo lỗi hiển thị màu đỏ.
 - Ngày và tháng tính theo múi giờ `Asia/Ho_Chi_Minh`, bất kể múi giờ của máy chủ.
 - Mọi màn hình dùng được ở bề ngang 360px, không phải cuộn ngang.
 - Màn có dữ liệu phải có đủ trạng thái rỗng, đang tải và lỗi.
