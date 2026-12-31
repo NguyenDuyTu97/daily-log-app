@@ -164,6 +164,8 @@ Mỗi bước chạy được từ giao diện xuống database, có test, và c
 | 7 | Khoản cố định và cảnh báo | F3 |
 | 8 | Đưa lên mạng, cài được ra màn hình chính (PWA), sao lưu và khôi phục thử | |
 
+Hai dự án Supabase `daily-log` (thật) và `daily-log-test` đều ở Singapore, nên `vercel.json` đặt máy chủ app ở Singapore (`sin1`). Trên Vercel, bản chính thức dùng dự án thật; bản xem trước (Preview) dùng dự án thử.
+
 Cài ra màn hình chính chỉ cần `src/app/manifest.ts` và biểu tượng, không dùng service worker vì app không chạy khi mất mạng.
 
 Khi thêm bảng có dữ liệu người dùng: thêm dòng mẫu vào `tests/db/delete-account.sql` rồi chạy lại trên dự án thử để kiểm tra G8 (lần gần nhất đạt ngày 01/01/2027).
