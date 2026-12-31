@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 
@@ -11,7 +11,10 @@ const beVietnamPro = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   title: "Sổ chi tiêu",
   description: "Ghi và theo dõi chi tiêu cá nhân",
+  appleWebApp: { capable: true, title: "Sổ chi tiêu" },
 };
+
+export const viewport: Viewport = { themeColor: "#f3f5f2" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

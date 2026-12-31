@@ -23,9 +23,10 @@ Trạng thái: **đã duyệt ngày 31/12/2026**. Sau đó thêm cảnh báo kho
 
 Phông Be Vietnam Pro; nền `#f3f5f2`, chữ `#17201b`, màu chính `#0f6b52`, lỗi `#c5161d`.
 
+Biểu tượng app: cuốn sổ trắng và đồng xu vàng trên nền màu chính (`src/app/icon.svg`, `public/icons/`).
+
 ## Việc còn lại
 
 - Bản mẫu trên claude.ai chưa có tên file mới và phần F3.7; `docs/ui/` là bản mới nhất.
-- Kiểm tra trước khi dùng thật: xoá tài khoản thì mọi dữ liệu của người đó mất theo (G8). Cần chạy SQL trên dự án thử, chưa được duyệt.
 - Sửa mẫu email mời và đặt lại mật khẩu trên Supabase để trỏ tới `/auth/confirm`, rồi thử bằng email thật.
 - Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).

@@ -41,6 +41,7 @@ Quy tắc chung:
 - Ngày và tháng tính theo múi giờ `Asia/Ho_Chi_Minh`, bất kể múi giờ của máy chủ.
 - Mọi màn hình dùng được ở bề ngang 360px, không phải cuộn ngang.
 - Màn có dữ liệu phải có đủ trạng thái rỗng, đang tải và lỗi.
+- Cài được ra màn hình chính điện thoại với biểu tượng và tên "Sổ chi tiêu"; mở lên không có thanh địa chỉ. Vẫn cần mạng để dùng.
 
 ### F1. Nhập chi tiêu
 

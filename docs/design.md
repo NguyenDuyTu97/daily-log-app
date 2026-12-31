@@ -164,6 +164,10 @@ Mỗi bước chạy được từ giao diện xuống database, có test, và c
 | 7 | Khoản cố định và cảnh báo | F3 |
 | 8 | Đưa lên mạng, cài được ra màn hình chính (PWA), sao lưu và khôi phục thử | |
 
+Cài ra màn hình chính chỉ cần `src/app/manifest.ts` và biểu tượng, không dùng service worker vì app không chạy khi mất mạng.
+
+Khi thêm bảng có dữ liệu người dùng: thêm dòng mẫu vào `tests/db/delete-account.sql` rồi chạy lại trên dự án thử để kiểm tra G8 (lần gần nhất đạt ngày 01/01/2027).
+
 F7.4 và F7.5 (riêng tư giữa các tài khoản) được test ở mọi bước có thêm bảng, không để dồn về cuối. Riêng F4.3 cần kiểm tra lại ở bước 5 và 7, khi có thêm bảng dùng danh mục.
 
 ## 8. Thư viện
