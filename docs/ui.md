@@ -26,5 +26,5 @@ Phông Be Vietnam Pro; nền `#f3f5f2`, chữ `#17201b`, màu chính `#0f6b52`, 
 ## Việc còn lại
 
 - Bản mẫu trên claude.ai chưa có tên file mới và phần F3.7; `docs/ui/` là bản mới nhất.
-- Thiếu màn đặt mật khẩu mới, cần cho thư mời và đặt lại mật khẩu (G11 trong `docs/design.md`).
+- Sửa mẫu email mời và đặt lại mật khẩu trên Supabase để trỏ tới `/auth/confirm`, rồi thử bằng email thật.
 - Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).

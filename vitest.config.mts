@@ -1,5 +1,11 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  test: { include: ["src/**/*.test.ts"] },
+  test: {
+    projects: [
+      { test: { name: "unit", include: ["src/**/*.test.ts"] } },
+      // Chạy trên dự án Supabase để thử, cần tài khoản test trong .env.local.
+      { test: { name: "db", include: ["tests/db/**/*.test.ts"] } },
+    ],
+  },
 });

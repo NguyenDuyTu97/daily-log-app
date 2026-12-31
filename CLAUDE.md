@@ -24,11 +24,14 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 
 ## Kỹ thuật
 
-Stack: Next.js, TypeScript strict, Supabase (chưa nối), Tailwind, ESLint, Vitest, Playwright. Cần Node 24 (`nvm use 24.24.0`).
+Stack: Next.js, TypeScript strict, Supabase, Tailwind, ESLint, Vitest, Playwright. Cần Node 24 (`nvm use 24.24.0`).
 
 - `npm run dev`: chạy app ở http://localhost:3000
 - `npm run lint`, `npm run typecheck`, `npm test`: kiểm tra code và unit test
+- `npm run test:db`: test ràng buộc và RLS trên dự án Supabase để thử, cần `.env.local` theo `.env.example`
 - `npm run test:e2e`: build rồi chạy Playwright (lần đầu cần `npx playwright install chromium`)
+- `npx supabase db push --remote=<ref> --dry-run`: xem trước migration. Chỉ đẩy lên dự án để thử `daily-log-test`; đẩy lên dự án thật phải hỏi trước.
+- Test dùng lại phiên đăng nhập (`auth.setup.ts`), không chạy `test:db` và `test:e2e` cùng lúc: đăng nhập dồn dập bị Supabase chặn vài phút (lỗi 429).
 - Giữ TypeScript 6.0 và ESLint 9 tới khi `eslint-config-next` hỗ trợ bản mới hơn.
 
 - Tên file code đặt bằng tiếng Anh.

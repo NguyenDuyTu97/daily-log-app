@@ -32,7 +32,7 @@ flowchart LR
 | `/budget?m=2026-12` | Thu nhập và ngân sách | `Budget` |
 | `/login` | Đăng nhập, xin đặt lại mật khẩu | `Login` |
 | `/auth/confirm` | Nhận link trong email, không có giao diện | |
-| `/set-password` | Đặt mật khẩu mới *(G11)* | Chưa có |
+| `/set-password` | Đặt mật khẩu mới *(G11)* | Không có bản mẫu, làm theo kiểu `Login` |
 
 - Tháng nằm trên đường dẫn, nên nút quay lại của điện thoại về đúng tháng đang xem (F2.6). Thiếu hoặc sai `m` thì dùng tháng hiện tại.
 - Chưa đăng nhập thì chuyển về `/login` (F7.3). Kiểm tra ở `proxy.ts` và kiểm tra lại ở layout của các trang bên trong.
