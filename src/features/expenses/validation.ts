@@ -18,6 +18,13 @@ export type ValidExpense = Omit<ExpenseInput, "amount" | "categoryId"> & { amoun
 export type ExpenseErrors = Partial<Record<keyof ExpenseInput, string>>;
 
 export const MAX_DESCRIPTION = 200;
+export const AMOUNT_ERROR = "Nhập số tiền lớn hơn 0, tối đa 1.000.000 (nghìn đồng).";
+
+/** Nhận nội dung đã bỏ khoảng trắng hai đầu. */
+export function checkDescription(description: string): string | undefined {
+  if (!description) return "Nhập nội dung.";
+  if (description.length > MAX_DESCRIPTION) return `Nội dung tối đa ${MAX_DESCRIPTION} ký tự.`;
+}
 
 /** Dùng chung cho form và server. */
 export function validateExpense(
@@ -29,9 +36,9 @@ export function validateExpense(
   const { categoryId } = input;
 
   if (!isDate(input.spentOn)) fieldErrors.spentOn = "Chọn ngày.";
-  if (!description) fieldErrors.description = "Nhập nội dung.";
-  if (description.length > MAX_DESCRIPTION) fieldErrors.description = `Nội dung tối đa ${MAX_DESCRIPTION} ký tự.`;
-  if (amount === null) fieldErrors.amount = "Nhập số tiền lớn hơn 0, tối đa 1.000.000 (nghìn đồng).";
+  const descriptionError = checkDescription(description);
+  if (descriptionError) fieldErrors.description = descriptionError;
+  if (amount === null) fieldErrors.amount = AMOUNT_ERROR;
   if (!categoryId) fieldErrors.categoryId = "Chọn một danh mục.";
 
   if (amount === null || !categoryId || Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
