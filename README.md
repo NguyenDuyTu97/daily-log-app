@@ -2,7 +2,7 @@
 
 Web app quản lý chi tiêu cá nhân, thay cho file Excel. Nhật ký thói quen hằng ngày sẽ có ở bản sau.
 
-Dự án đang ở giai đoạn code, đang dựng nền.
+Dự án đang ở giai đoạn code: đã dựng nền, các màn còn trống. Lệnh chạy nằm trong [CLAUDE.md](CLAUDE.md).
 
 - [Spec](docs/spec.md)
 - [Thiết kế UI](docs/ui.md)

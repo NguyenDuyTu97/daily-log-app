@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --color-canvas: #f3f5f2;
+  --color-ink: #17201b;
+  --color-muted: #4d5a53;
+  --color-line: #dde2de;
+  --color-primary: #0f6b52;
+  --color-danger: #c5161d;
+}

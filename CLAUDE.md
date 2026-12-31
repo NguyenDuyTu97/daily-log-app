@@ -24,7 +24,12 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 
 ## Kỹ thuật
 
-Stack dự kiến: Next.js, TypeScript strict, Supabase, Tailwind, ESLint, Vitest, Playwright. Chưa dựng nên chưa có lệnh chạy; bổ sung lệnh vào đây khi dựng nền.
+Stack: Next.js, TypeScript strict, Supabase (chưa nối), Tailwind, ESLint, Vitest, Playwright. Cần Node 24 (`nvm use 24.24.0`).
+
+- `npm run dev`: chạy app ở http://localhost:3000
+- `npm run lint`, `npm run typecheck`, `npm test`: kiểm tra code và unit test
+- `npm run test:e2e`: build rồi chạy Playwright (lần đầu cần `npx playwright install chromium`)
+- Giữ TypeScript 6.0 và ESLint 9 tới khi `eslint-config-next` hỗ trợ bản mới hơn.
 
 - Tên file code đặt bằng tiếng Anh.
 - Tiền là số nguyên, đơn vị đồng. Không dùng số thực.
