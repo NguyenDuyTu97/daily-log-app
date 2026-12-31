@@ -10,6 +10,14 @@ export function parseThousands(input: string): number | null {
   return amount > 0 && amount <= MAX_AMOUNT ? amount : null;
 }
 
+/** Ngược với parseThousands, để điền số đã lưu vào ô sửa (12500 → "12,5"). */
+export function toThousandsInput(amount: number): string {
+  const digits = String(amount).padStart(4, "0");
+  const fraction = digits.slice(-3).replace(/0+$/, "");
+  const thousands = digits.slice(0, -3).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return fraction ? `${thousands},${fraction}` : thousands;
+}
+
 /** Bỏ mọi ký tự không dùng được trong ô tiền. */
 export function keepAmountChars(input: string): string {
   return input.replace(/[^\d.,]/g, "");

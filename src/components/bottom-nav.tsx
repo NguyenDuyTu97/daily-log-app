@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav aria-label="Chính" className="sticky bottom-0 grid grid-cols-4 border-t border-line bg-white">
       {ITEMS.map(({ href, label, icon }) => {
-        const active = pathname === href;
+        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
           <Link
             key={href}

@@ -14,7 +14,7 @@ export type ExpenseInput = {
   categoryId: string | null;
 };
 
-type ValidExpense = Omit<ExpenseInput, "amount" | "categoryId"> & { amount: number; categoryId: string };
+export type ValidExpense = Omit<ExpenseInput, "amount" | "categoryId"> & { amount: number; categoryId: string };
 export type ExpenseErrors = Partial<Record<keyof ExpenseInput, string>>;
 
 export const MAX_DESCRIPTION = 200;

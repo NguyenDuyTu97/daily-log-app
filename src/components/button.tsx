@@ -3,6 +3,7 @@ import { Icon, type IconName } from "./icon";
 const STYLES = {
   primary: "min-h-12 bg-primary px-4 text-base text-white",
   secondary: "min-h-11 border border-primary bg-white px-3.5 text-[15px] text-primary",
+  danger: "min-h-11 border border-danger bg-white px-3.5 text-[15px] text-danger",
   plain: "min-h-11 px-3.5 text-[15px] text-primary",
 };
 

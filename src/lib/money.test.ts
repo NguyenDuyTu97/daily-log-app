@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { formatMoney, keepAmountChars, parseThousands } from "./money";
+import { formatMoney, keepAmountChars, parseThousands, toThousandsInput } from "./money";
 
 describe("F1.5 gõ theo nghìn đồng", () => {
   test.each([
@@ -35,4 +35,11 @@ describe("F1.6 số tiền không hợp lệ", () => {
 
 test("Quy tắc chung: ô tiền chỉ nhận chữ số, dấu chấm và dấu phẩy", () => {
   expect(keepAmountChars("1.2a5-0,5k đ")).toBe("1.250,5");
+});
+
+test("F2.3 mở khoản đã lưu để sửa thì ô tiền giữ đúng số cũ", () => {
+  expect([45_000, 1_250_000, 12_500, 1].map(toThousandsInput)).toEqual(["45", "1.250", "12,5", "0,001"]);
+  for (const amount of [1, 10, 999, 1_000, 10_050, 123_456_789, 1_000_000_000]) {
+    expect(parseThousands(toThousandsInput(amount))).toBe(amount);
+  }
 });

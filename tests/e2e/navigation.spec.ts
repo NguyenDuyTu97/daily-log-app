@@ -1,11 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { formatMonth, monthOf, today } from "../../src/lib/dates";
 
 test("Quy tắc chung: chuyển được qua 4 màn ở bề ngang 360px, không cuộn ngang", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Chính" });
 
   for (const [label, heading] of [
-    ["Tháng", "Tháng"],
+    ["Tháng", formatMonth(monthOf(today()))],
     ["Tổng kết", "Tổng kết"],
     ["Thêm", "Thêm"],
     ["Nhập", "Ghi khoản chi"],

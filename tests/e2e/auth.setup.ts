@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { SESSION } from "../../playwright.config";
 import { connectAs } from "../supabase";
@@ -9,4 +10,7 @@ test("đăng nhập và dọn dữ liệu test cũ", async ({ page }) => {
   expect(error).toBeNull();
   await signIn(page);
   await page.context().storageState({ path: SESSION });
+
+  const { data } = await client.auth.getSession();
+  writeFileSync(`${SESSION}.token`, JSON.stringify({ accessToken: data.session?.access_token }));
 });
