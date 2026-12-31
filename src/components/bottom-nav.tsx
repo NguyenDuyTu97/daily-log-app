@@ -9,7 +9,7 @@ const ITEMS: { href: string; label: string; icon: IconName; inside?: string[] }[
   { href: "/", label: "Nhập", icon: "plus" },
   { href: "/month", label: "Tháng", icon: "calendar", inside: ["/month/"] },
   { href: "/summary", label: "Tổng kết", icon: "chart" },
-  { href: "/more", label: "Thêm", icon: "menu", inside: ["/categories"] },
+  { href: "/more", label: "Thêm", icon: "menu", inside: ["/budget", "/categories"] },
 ];
 
 export function BottomNav() {

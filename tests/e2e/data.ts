@@ -4,10 +4,12 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { SESSION } from "../../playwright.config";
 import { env } from "../env";
 
-/** Chỉ xoá thứ do test tạo: khoản chi trước năm 2002 và danh mục bắt đầu bằng "E2E ". */
+/** Chỉ xoá thứ do test tạo: khoản chi, ngân sách, thu nhập trước năm 2002 và danh mục bắt đầu bằng "E2E ". */
 export async function removeTestData(supabase: SupabaseClient = client()) {
   for (const { error } of [
     await supabase.from("expenses").delete().lt("spent_on", "2002-01-01"),
+    await supabase.from("budgets").delete().lt("month", "2002-01-01"),
+    await supabase.from("incomes").delete().lt("month", "2002-01-01"),
     await supabase.from("categories").delete().like("name", "E2E %"),
   ]) {
     if (error) throw new Error(error.message);

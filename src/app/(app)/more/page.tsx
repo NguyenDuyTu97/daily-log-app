@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/icon";
 import { signOut } from "@/features/auth/actions";
 
 const ITEMS: { href: string; label: string; hint: string; icon: IconName }[] = [
+  { href: "/budget", label: "Thu nhập và ngân sách", hint: "Nhập thu nhập, đặt mức chi từng tháng", icon: "wallet" },
   { href: "/categories", label: "Danh mục", hint: "Thêm, đổi tên, xoá", icon: "tag" },
 ];
 

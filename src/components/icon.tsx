@@ -9,6 +9,8 @@ export const ICON_PATHS = {
   trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v5 M14 11v5",
   tag: "M3 12V3h9l9 9-9 9z M8 8h.01",
   edit: "M4 20h4L19 9l-4-4L4 16v4z M14 6l4 4",
+  copy: "M9 9h11v11H9z M5 15H4V4h11v1",
+  wallet: "M3 7h18v13H3z M3 7l13-4v4 M16 13h2",
   retry: "M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5",
   morning: "M3 19h18 M7 19a5 5 0 0 1 10 0 M12 6v4 M5 11l2 2 M19 11l-2 2",
   noon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M19 5l-1.5 1.5 M6.5 17.5L5 19",

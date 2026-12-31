@@ -2,7 +2,7 @@
 
 Web app quản lý chi tiêu cá nhân, thay cho file Excel. Nhật ký thói quen hằng ngày sẽ có ở bản sau.
 
-Dự án đang ở giai đoạn code: đã có đăng nhập, nhập chi tiêu (F1), màn tháng (F2) và danh mục (F4), các màn còn lại chưa làm. Lệnh chạy nằm trong [CLAUDE.md](CLAUDE.md).
+Dự án đang ở giai đoạn code: đã có đăng nhập, nhập chi tiêu (F1), màn tháng (F2), danh mục (F4), thu nhập và ngân sách (F5), các màn còn lại chưa làm. Lệnh chạy nằm trong [CLAUDE.md](CLAUDE.md).
 
 - [Spec](docs/spec.md)
 - [Thiết kế UI](docs/ui.md)

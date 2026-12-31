@@ -28,9 +28,13 @@ export function formatMonth(month: string): string {
   return `Tháng ${Number(month.slice(5, 7))}/${month.slice(0, 4)}`;
 }
 
+export function isMonth(value: string): boolean {
+  return /^[12]\d{3}-(0[1-9]|1[0-2])$/.test(value);
+}
+
 /** Tháng trên đường dẫn; thiếu hoặc sai thì lấy tháng hiện tại. */
 export function monthParam(value: string | string[] | undefined): string {
-  return typeof value === "string" && /^[12]\d{3}-(0[1-9]|1[0-2])$/.test(value) ? value : monthOf(today());
+  return typeof value === "string" && isMonth(value) ? value : monthOf(today());
 }
 
 export function monthOf(date: string): string {
