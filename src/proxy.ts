@@ -4,6 +4,10 @@ import { supabaseEnv } from "@/lib/supabase/env";
 
 const PUBLIC_PATHS = ["/login", "/auth/confirm"];
 
+// Thư viện chỉ gia hạn khi còn 90 giây. Đồng hồ máy chạy app chậm hơn mức đó thì Supabase
+// coi phiên đã hết hạn trước khi app kịp gia hạn (lỗi PGRST303).
+const REFRESH_BEFORE_MS = 10 * 60 * 1000;
+
 /** Làm mới phiên đăng nhập và chặn trang bên trong khi chưa đăng nhập (F7.3). */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -19,6 +23,10 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
+
+  const { data: current } = await supabase.auth.getSession();
+  const expiresAt = current.session?.expires_at;
+  if (expiresAt && expiresAt * 1000 - Date.now() < REFRESH_BEFORE_MS) await supabase.auth.refreshSession();
 
   const { data } = await supabase.auth.getClaims();
   const { pathname } = request.nextUrl;
