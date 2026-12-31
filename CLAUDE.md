@@ -32,7 +32,7 @@ Stack: Next.js, TypeScript strict, Supabase, Tailwind, ESLint, Vitest, Playwrigh
 - `npm run test:e2e`: build rồi chạy Playwright (lần đầu cần `npx playwright install chromium`)
 - `npx supabase db push --remote=<ref> --dry-run`: xem trước migration. Chỉ đẩy lên dự án để thử `daily-log-test`; đẩy lên dự án thật phải hỏi trước.
 - Test dùng lại phiên đăng nhập (`auth.setup.ts`), không chạy `test:db` và `test:e2e` cùng lúc: đăng nhập dồn dập bị Supabase chặn vài phút (lỗi 429).
-- Test chỉ ghi khoản chi vào năm 2001 và tự dọn năm đó; không đụng các ngày khác của tài khoản thử.
+- Test chỉ ghi khoản chi vào năm 2001 và danh mục bắt đầu bằng `E2E ` hoặc `test `, tự dọn các thứ đó; không đụng dữ liệu khác của tài khoản thử.
 - Giữ TypeScript 6.0 và ESLint 9 tới khi `eslint-config-next` hỗ trợ bản mới hơn.
 
 - Tên file code đặt bằng tiếng Anh.

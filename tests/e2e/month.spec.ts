@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { monthOf, today } from "../../src/lib/dates";
-import { addExpense } from "./expenses";
+import { addExpense } from "./data";
 
 const dialog = (page: Page) => page.getByRole("alertdialog", { name: "Xác nhận xoá" });
 const monthTotal = (page: Page) => page.getByTestId("month-total");

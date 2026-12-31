@@ -16,7 +16,8 @@ export default defineConfig({
   },
   // Đăng nhập một lần rồi dùng lại phiên: Supabase chặn khi đăng nhập dồn dập.
   projects: [
-    { name: "setup", testMatch: "auth.setup.ts" },
+    { name: "setup", testMatch: "auth.setup.ts", teardown: "cleanup" },
+    { name: "cleanup", testMatch: "cleanup.teardown.ts" },
     { name: "app", dependencies: ["setup"], use: { storageState: SESSION } },
   ],
   webServer: { command: "npm run start -- -p 3100", url },

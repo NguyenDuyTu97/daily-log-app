@@ -1,3 +1,5 @@
+import { ICON_PATHS } from "@/components/icon";
+
 /** Hình theo cột icon của danh mục. Danh mục tự thêm dùng chung hình "default". */
 const PATHS: Record<string, string> = {
   home: "M3 11l9-7 9 7v9H3z",
@@ -9,6 +11,5 @@ const PATHS: Record<string, string> = {
   chip: "M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4",
   other: "M5 12h.01 M12 12h.01 M19 12h.01",
 };
-const DEFAULT = "M3 12V3h9l9 9-9 9z M8 8h.01";
 
-export const categoryIconPath = (icon: string) => PATHS[icon] ?? DEFAULT;
+export const categoryIconPath = (icon: string) => PATHS[icon] ?? ICON_PATHS.tag;

@@ -18,12 +18,12 @@ export function ChipGroup<T extends string>({ label, options, value, onPick }: P
             type="button"
             aria-pressed={on}
             onClick={() => onPick(option.value)}
-            className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-left text-[15px] ${
+            className={`flex min-h-11 max-w-full cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-left text-[15px] ${
               on ? "border-primary bg-primary font-semibold text-white" : "border-field bg-white text-ink"
             }`}
           >
             <IconPath d={option.icon} />
-            {option.label}
+            <span className="min-w-0 wrap-anywhere">{option.label}</span>
           </button>
         );
       })}

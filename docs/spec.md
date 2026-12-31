@@ -85,7 +85,7 @@ Quy tắc chung:
 
 - **F4.1** Tài khoản mới có sẵn 8 danh mục ban đầu.
 - **F4.2** Thêm và đổi tên được. Không cho trùng tên, không phân biệt hoa thường.
-- **F4.3** Không xoá được danh mục đang được khoản chi, ngân sách hoặc mẫu cố định sử dụng; app nêu lý do.
+- **F4.3** Không xoá được danh mục đang được khoản chi, ngân sách hoặc mẫu cố định sử dụng; app nêu lý do. Xoá phải qua bước xác nhận.
 
 ### F5. Ngân sách và thu nhập
 

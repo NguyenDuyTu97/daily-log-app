@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/button";
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { FieldError } from "@/components/field-error";
 import type { Category } from "@/features/categories/queries";
 import { toThousandsInput } from "@/lib/money";
@@ -76,22 +77,12 @@ export function ExpenseEditor({ expense, date, categories, onClose }: Props) {
         </Button>
       </div>
       {confirming ? (
-        <div role="alertdialog" aria-label="Xác nhận xoá" className="flex flex-col gap-2.5">
-          <strong className="wrap-anywhere">Xoá “{expense.description}”? Không khôi phục được.</strong>
-          <div className="grid grid-cols-2 gap-2">
-            <Button
-              variant="danger"
-              icon="trash"
-              disabled={busy}
-              onClick={() => run(() => deleteExpense(expense.id), "Chưa xoá được. Kiểm tra mạng rồi thử lại.")}
-            >
-              Xoá
-            </Button>
-            <Button variant="secondary" icon="back" disabled={busy} onClick={() => setConfirming(false)}>
-              Giữ lại
-            </Button>
-          </div>
-        </div>
+        <ConfirmDelete
+          name={expense.description}
+          busy={busy}
+          onConfirm={() => run(() => deleteExpense(expense.id), "Chưa xoá được. Kiểm tra mạng rồi thử lại.")}
+          onCancel={() => setConfirming(false)}
+        />
       ) : (
         <Button variant="danger" icon="trash" disabled={busy} onClick={() => setConfirming(true)}>
           Xoá khoản này

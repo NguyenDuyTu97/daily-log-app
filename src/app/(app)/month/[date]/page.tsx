@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Icon } from "@/components/icon";
+import { BackLink } from "@/components/back-link";
 import { listCategories } from "@/features/categories/queries";
 import { DayScreen } from "@/features/expenses/day-screen";
 import { listDay } from "@/features/expenses/queries";
@@ -16,10 +15,7 @@ export default async function DayPage({ params }: PageProps<"/month/[date]">) {
 
   return (
     <>
-      <Link href={`/month?m=${month}`} className="flex min-h-11 items-center gap-1.5 self-start font-semibold text-primary">
-        <Icon name="previous" />
-        {formatMonth(month)}
-      </Link>
+      <BackLink href={`/month?m=${month}`}>{formatMonth(month)}</BackLink>
       <h1 className="text-[22px] font-bold">Ngày {formatDate(date)}</h1>
       <DayScreen date={date} rows={rows} categories={categories} />
     </>
