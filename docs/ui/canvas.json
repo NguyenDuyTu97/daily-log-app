@@ -20,7 +20,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "Thang.dc.html": {
+  "Month.dc.html": {
    "x": 470,
    "y": 0,
    "w": 390,
@@ -29,7 +29,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "TongKet.dc.html": {
+  "Summary.dc.html": {
    "x": 940,
    "y": 0,
    "w": 390,
@@ -38,7 +38,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "Them.dc.html": {
+  "More.dc.html": {
    "x": 1410,
    "y": 0,
    "w": 390,
@@ -47,7 +47,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "CoDinh.dc.html": {
+  "FixedExpenses.dc.html": {
    "x": 0,
    "y": 1620,
    "w": 390,
@@ -56,7 +56,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "DanhMuc.dc.html": {
+  "Categories.dc.html": {
    "x": 470,
    "y": 1620,
    "w": 390,
@@ -65,7 +65,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "NganSach.dc.html": {
+  "Budget.dc.html": {
    "x": 940,
    "y": 1620,
    "w": 390,
@@ -74,7 +74,7 @@
    "is_interactive": true,
    "expand": "fill"
   },
-  "DangNhap.dc.html": {
+  "Login.dc.html": {
    "x": 1410,
    "y": 1620,
    "w": 390,
@@ -86,13 +86,13 @@
  },
  "order": [
   "Main.dc.html",
-  "Thang.dc.html",
-  "TongKet.dc.html",
-  "Them.dc.html",
-  "CoDinh.dc.html",
-  "DanhMuc.dc.html",
-  "NganSach.dc.html",
-  "DangNhap.dc.html"
+  "Month.dc.html",
+  "Summary.dc.html",
+  "More.dc.html",
+  "FixedExpenses.dc.html",
+  "Categories.dc.html",
+  "Budget.dc.html",
+  "Login.dc.html"
  ],
  "notes": {},
  "designSystems": []

@@ -1,6 +1,6 @@
 # Thiết kế UI
 
-Trạng thái: **đang chỉnh, chưa duyệt** (cập nhật 29/12/2026).
+Trạng thái: **đã duyệt ngày 31/12/2026**. Sau đó thêm cảnh báo khoản cố định (F3.7) ở `Main.dc.html` và ô ngày cảnh báo ở `FixedExpenses.dc.html`.
 
 - Bản mẫu bấm thử: https://claude.ai/artifact/Sw1XHiLS1duhpWNPf4FHVL (chỉ chủ tài khoản xem được)
 - Mã nguồn bản mẫu: `docs/ui/`. Mỗi màn là một file `.dc.html`, bố cục canvas ở `canvas.json`. File này chỉ chạy trong canvas của link trên, mở thẳng bằng trình duyệt sẽ không chạy.
@@ -10,14 +10,14 @@ Trạng thái: **đang chỉnh, chưa duyệt** (cập nhật 29/12/2026).
 
 | File | Màn | Spec |
 | --- | --- | --- |
-| `Main.dc.html` | Nhập chi tiêu | F1 |
-| `Thang.dc.html` | Tháng: tổng từng ngày, chạm để xem chi tiết | F2 |
-| `TongKet.dc.html` | Tổng kết | F6 |
-| `Them.dc.html` | Menu Thêm | |
-| `CoDinh.dc.html` | Khoản cố định | F3 |
-| `DanhMuc.dc.html` | Danh mục | F4 |
-| `NganSach.dc.html` | Thu nhập và ngân sách | F5 |
-| `DangNhap.dc.html` | Đăng nhập | F7 |
+| `Main.dc.html` | Nhập chi tiêu, cảnh báo khoản cố định chưa ghi | F1, F3.7 |
+| `Month.dc.html` | Tháng: tổng từng ngày, chạm để xem chi tiết | F2 |
+| `Summary.dc.html` | Tổng kết | F6 |
+| `More.dc.html` | Menu Thêm | |
+| `FixedExpenses.dc.html` | Khoản cố định | F3 |
+| `Categories.dc.html` | Danh mục | F4 |
+| `Budget.dc.html` | Thu nhập và ngân sách | F5 |
+| `Login.dc.html` | Đăng nhập | F7 |
 
 ## Giao diện
 
@@ -25,5 +25,6 @@ Phông Be Vietnam Pro; nền `#f3f5f2`, chữ `#17201b`, màu chính `#0f6b52`, 
 
 ## Việc còn lại
 
-1. Người dùng đang review UI. Duyệt xong mới sang thiết kế CSDL (`docs/database.md`).
-2. Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).
+- Bản mẫu trên claude.ai chưa có tên file mới và phần F3.7; `docs/ui/` là bản mới nhất.
+- Thiếu màn đặt mật khẩu mới, cần cho thư mời và đặt lại mật khẩu (G11 trong `docs/design.md`).
+- Khi dựng nền: kiểm tra giới hạn gửi email mặc định của Supabase (thư mời, đặt lại mật khẩu).

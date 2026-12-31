@@ -1,6 +1,6 @@
 # Spec: web app quản lý chi tiêu cá nhân
 
-Trạng thái: **đã duyệt ngày 29/12/2026**. Bước tiếp theo: thiết kế UI.
+Trạng thái: **đã duyệt ngày 29/12/2026**, bổ sung G7, G8, F3.7 và nơi lưu dữ liệu ngày 31/12/2026.
 
 ## 1. Bối cảnh
 
@@ -24,6 +24,10 @@ App thay file Excel ghi chi tiêu. Người dùng thường mở điện thoại
 | G4. Ngân sách tháng mới | Để trống, có nút chép từ tháng trước |
 | G5. Thêm người dùng | Chủ app mời qua email từ trang quản trị Supabase. Không có màn mời trong app, không có trang đăng ký |
 | G6. Mất mạng khi đang nhập | Báo lỗi và giữ nội dung trên form, chưa hỗ trợ ghi offline |
+| G7. Khoản cố định trả trễ sang tháng sau | Ghi từ gợi ý tháng nào thì tính là đã ghi cho tháng đó. Số tiền cộng vào tháng của ngày chi |
+| G8. Xoá tài khoản (trong trang Supabase) | Xoá hết dữ liệu của người đó, không khôi phục được |
+| Cảnh báo khoản cố định chưa ghi | Quá ngày đã đặt (điền sẵn 10) mà chưa ghi thì hiện cảnh báo khi mở app. Chưa có thông báo đẩy |
+| Nơi lưu dữ liệu | Supabase, gói miễn phí. Có thêm phần tự sao lưu vì gói này không sao lưu tự động |
 
 ## 2. Bản đầu
 
@@ -67,12 +71,13 @@ Quy tắc chung:
 
 > Đầu tháng, tôi muốn thêm nhanh tiền nhà, mạng, quỹ mà không gõ lại.
 
-- **F3.1** Tạo, sửa, xoá được mẫu khoản cố định: nội dung, danh mục, số tiền mặc định.
+- **F3.1** Tạo, sửa, xoá được mẫu khoản cố định: nội dung, danh mục, số tiền mặc định, ngày cảnh báo (điền sẵn 10, để trống được).
 - **F3.2** Mỗi tháng, app liệt kê các mẫu chưa ghi. Số tiền gợi ý lấy từ lần ghi gần nhất, chưa có thì lấy mặc định.
 - **F3.3** Sửa được ngày và số tiền trước khi xác nhận. Chỉ khi xác nhận mới tạo khoản chi.
-- **F3.4** Mỗi mẫu ghi tối đa một lần mỗi tháng. Xoá khoản đã ghi thì mẫu hiện lại trong gợi ý.
+- **F3.4** Mỗi mẫu ghi tối đa một lần mỗi tháng, tính theo tháng của gợi ý chứ không theo ngày chi. *(G7)* Xoá khoản đã ghi thì mẫu hiện lại trong gợi ý.
 - **F3.5** Bỏ qua được một mẫu trong tháng này, tháng sau vẫn gợi ý.
 - **F3.6** Sửa hoặc xoá mẫu không làm đổi các khoản đã ghi.
+- **F3.7** Mẫu có ngày cảnh báo là 10 mà tháng này chưa ghi, chưa bỏ qua thì từ ngày 11 màn Nhập chi tiêu hiện dòng đỏ ở trên cùng, ví dụ "Tiền nhà tháng 1 chưa ghi (hạn ngày 10)"; ngày 10 chưa hiện. Mỗi mẫu một dòng, chạm vào thì mở màn Khoản cố định. Ghi hoặc bỏ qua thì dòng đó mất. Mẫu để trống ngày thì không cảnh báo. Chỉ xét tháng hiện tại.
 
 ### F4. Danh mục
 

@@ -2,17 +2,21 @@
 
 Web app quản lý chi tiêu cá nhân, thay cho file Excel. Nhật ký thói quen hằng ngày sẽ có ở bản sau.
 
-Dự án đang ở giai đoạn viết spec, chưa có mã nguồn.
+Dự án đang ở giai đoạn code, đang dựng nền.
 
 - [Spec](docs/spec.md)
+- [Thiết kế UI](docs/ui.md)
+- [Thiết kế CSDL](docs/database.md)
+- [Thiết kế chi tiết](docs/design.md)
 - [Quy ước làm việc với AI](CLAUDE.md)
 - [Nhật ký lỗi của AI](docs/ai-log.md)
 
 ## Tiến độ
 
-- [ ] Spec (đã có bản nháp, chờ duyệt)
-- [ ] Thiết kế UI
-- [ ] Thiết kế CSDL và thiết kế chi tiết
+- [x] Spec
+- [x] Thiết kế UI
+- [x] Thiết kế CSDL
+- [x] Thiết kế chi tiết
 - [ ] Code
 - [ ] Test
 - [ ] Deploy

@@ -13,7 +13,7 @@
 </helmet>
 <div style="box-sizing:border-box;width:100%;max-width:430px;margin:0 auto;min-height:1500px;display:flex;flex-direction:column;background:#f3f5f2;color:#17201b;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:16px;line-height:1.4">
 <main style="flex:1;display:flex;flex-direction:column;gap:14px;padding:16px">
-<a href="Them.dc.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M15 5l-7 7 7 7"></path></svg>Thêm</a><h1 style="margin:0;font-size:22px">Khoản cố định</h1>
+<a href="More.dc.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M15 5l-7 7 7 7"></path></svg>Thêm</a><h1 style="margin:0;font-size:22px">Khoản cố định</h1>
 <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:28px 14px;text-align:center;color:#4d5a53">Đang tải…</div></sc-if>
 <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div role="alert" style="background:#fff;border:1px solid #dde2de;border-radius:14px;padding:4px 14px;padding:24px 14px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><span style="color:#c5161d;font-size:14px;font-weight:600">Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.</span><button type="button" onClick="{{ retry }}" style="min-height:44px;padding:8px 14px;border:1px solid #0f6b52;border-radius:10px;background:#fff;color:#0f6b52;font:inherit;font-size:15px;font-weight:600;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5"></path></svg>Thử lại</button></div></sc-if>
 
@@ -34,6 +34,7 @@
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4d5a53">Nội dung<input value="{{ fName }}" onChange="{{ onName }}" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a958f;border-radius:10px;background:#fff;color:#17201b;font:inherit;font-size:16px"></label>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4d5a53">Số tiền mặc định (nghìn đồng)<input inputmode="decimal" value="{{ fAmount }}" onChange="{{ onAmount }}" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a958f;border-radius:10px;background:#fff;color:#17201b;font:inherit;font-size:16px"></label>
 <span style="color:#4d5a53;font-size:14px;color:{{ fColor }}">{{ fPreview }}</span>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4d5a53">Cảnh báo nếu chưa ghi sau ngày (1–27, để trống nếu không cần)<input inputmode="numeric" value="{{ fRemind }}" onChange="{{ onRemind }}" style="box-sizing:border-box;width:100%;min-height:48px;padding:10px 12px;border:1px solid #8a958f;border-radius:10px;background:#fff;color:#17201b;font:inherit;font-size:16px"></label>
 <div role="group" aria-label="Danh mục" style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-3px"><path d="{{ c.icon }}"></path></svg>{{ c.label }}</button></sc-for></div>
 <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><span role="alert" style="color:#c5161d;font-size:14px;font-weight:600">{{ err }}</span></sc-if>
 <button type="submit" style="min-height:48px;padding:10px 16px;border:0;border-radius:10px;background:#0f6b52;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-4px;flex:none"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg>Lưu mẫu</button>
@@ -41,7 +42,7 @@
 </div></sc-if>
 
 </main>
-<nav aria-label="Chính" style="position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid #dde2de"><a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M12 5v14 M5 12h14"></path></svg>Nhập</a><a href="Thang.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"></path></svg>Tháng</a><a href="TongKet.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M5 20V11 M12 20V4 M19 20v-6"></path></svg>Tổng kết</a><a href="Them.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:700;color:#0f6b52;border-top:3px solid #0f6b52"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg>Thêm</a></nav>
+<nav aria-label="Chính" style="position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid #dde2de"><a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M12 5v14 M5 12h14"></path></svg>Nhập</a><a href="Month.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"></path></svg>Tháng</a><a href="Summary.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:500;color:#4d5a53;border-top:3px solid transparent"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M5 20V11 M12 20V4 M19 20v-6"></path></svg>Tổng kết</a><a href="More.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;text-decoration:none;font-size:14px;font-weight:700;color:#0f6b52;border-top:3px solid #0f6b52"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;flex:none"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg>Thêm</a></nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1500}, "state": {"editor": "enum", "options": ["bình thường", "rỗng", "đang tải", "lỗi"], "default": "bình thường"}}'>
@@ -72,10 +73,10 @@ const chip = (on) => 'min-height:44px;padding:8px 14px;border-radius:999px;font:
 
 class Component extends DCLogic {
   state = { list: [
-    { id: 1, name: 'Tiền nhà', cat: 0, amount: 3500000, done: true },
-    { id: 2, name: 'Tiền mạng', cat: 4, amount: 220000, done: false, date: '2026-12-29', input: '220' },
-    { id: 3, name: 'Quỹ bộ phận', cat: 5, amount: 200000, done: false, date: '2026-12-29', input: '200' }
-  ], f: { id: null, name: '', amount: '', cat: 0 }, asking: null, err: '' };
+    { id: 1, name: 'Tiền nhà', cat: 0, amount: 3500000, remind: '10', done: true },
+    { id: 2, name: 'Tiền mạng', cat: 4, amount: 220000, remind: '10', done: false, date: '2026-12-29', input: '220' },
+    { id: 3, name: 'Quỹ bộ phận', cat: 5, amount: 200000, remind: '', done: false, date: '2026-12-29', input: '200' }
+  ], f: { id: null, name: '', amount: '', cat: 0, remind: '10' }, asking: null, err: '' };
   renderVals() {
     const s = this.state;
     const view = this.state.view || this.props.state || 'bình thường';
@@ -90,19 +91,21 @@ class Component extends DCLogic {
     return {
       loading, failed, retry, ok, pending, noPending: pending.length === 0, noTemplates: list.length === 0, hasTemplates: list.length > 0,
       templates: list.map((x) => ({ name: x.name, meta: CATS[x.cat] + ' · ' + money(x.amount),
-        edit: () => this.setState({ f: { id: x.id, name: x.name, amount: toInput(x.amount), cat: x.cat }, err: '' }),
+        edit: () => this.setState({ f: { id: x.id, name: x.name, amount: toInput(x.amount), cat: x.cat, remind: x.remind }, err: '' }),
         removeLabel: s.asking === x.id ? ' Xoá?' : '', removeAria: s.asking === x.id ? 'Bấm lần nữa để xoá' : 'Xoá',
         remove: () => s.asking === x.id ? this.setState({ list: s.list.filter((y) => y.id !== x.id), asking: null }) : this.setState({ asking: x.id }) })),
       formTitle: f.id ? 'Sửa mẫu' : 'Thêm mẫu', fName: f.name, fAmount: f.amount, fPreview: preview(f.amount), err: s.err,
       onName: (e) => setF({ name: e.target.value }), onAmount: (e) => setF({ amount: digits(e.target.value) }), fColor: tone(f.amount),
+      fRemind: f.remind, onRemind: (e) => setF({ remind: e.target.value.replace(/\D/g, '') }),
       cats: CATS.map((c, i) => ({ label: c, icon: CAT_ICONS[i], on: f.cat === i, style: chip(f.cat === i), pick: () => setF({ cat: i }) })),
       saveForm: (e) => {
         e.preventDefault();
         const v = parse(f.amount);
         if (!f.name.trim() || !v) { this.setState({ err: 'Cần nội dung và số tiền hợp lệ.' }); return; }
-        const next = f.id ? s.list.map((x) => x.id === f.id ? { ...x, name: f.name.trim(), cat: f.cat, amount: v } : x)
-          : [...s.list, { id: Date.now(), name: f.name.trim(), cat: f.cat, amount: v, done: false, date: '2026-12-29', input: toInput(v) }];
-        this.setState({ list: next, f: { id: null, name: '', amount: '', cat: 0 } });
+        if (f.remind && (Number(f.remind) < 1 || Number(f.remind) > 27)) { this.setState({ err: 'Ngày cảnh báo từ 1 đến 27.' }); return; }
+        const next = f.id ? s.list.map((x) => x.id === f.id ? { ...x, name: f.name.trim(), cat: f.cat, amount: v, remind: f.remind } : x)
+          : [...s.list, { id: Date.now(), name: f.name.trim(), cat: f.cat, amount: v, remind: f.remind, done: false, date: '2026-12-29', input: toInput(v) }];
+        this.setState({ list: next, f: { id: null, name: '', amount: '', cat: 0, remind: '10' } });
       }
     };
   }

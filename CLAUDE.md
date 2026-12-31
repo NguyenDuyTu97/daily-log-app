@@ -8,8 +8,8 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 
 - `docs/spec.md`: yêu cầu, tiêu chí nghiệm thu (mã F1.1, F1.2...)
 - `docs/ui.md`: thiết kế UI và việc còn dở
-- `docs/database.md`: thiết kế CSDL (chưa có)
-- `docs/design.md`: thiết kế chi tiết (chưa có)
+- `docs/database.md`: thiết kế CSDL
+- `docs/design.md`: thiết kế chi tiết, thứ tự làm
 - `docs/ai-log.md`: những lỗi AI đã mắc
 
 ## Quy trình
@@ -26,6 +26,7 @@ Web app quản lý chi tiêu cá nhân, dùng chủ yếu trên điện thoại.
 
 Stack dự kiến: Next.js, TypeScript strict, Supabase, Tailwind, ESLint, Vitest, Playwright. Chưa dựng nên chưa có lệnh chạy; bổ sung lệnh vào đây khi dựng nền.
 
+- Tên file code đặt bằng tiếng Anh.
 - Tiền là số nguyên, đơn vị đồng. Không dùng số thực.
 - Ngày chi là kiểu ngày, không kèm giờ. "Hôm nay" tính theo `Asia/Ho_Chi_Minh`.
 - Mọi bảng chứa dữ liệu người dùng phải bật RLS.
