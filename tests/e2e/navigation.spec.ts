@@ -7,7 +7,7 @@ test("Quy tắc chung: chuyển được qua 4 màn ở bề ngang 360px, không
 
   for (const [label, heading] of [
     ["Tháng", formatMonth(monthOf(today()))],
-    ["Tổng kết", "Tổng kết"],
+    ["Tổng kết", formatMonth(monthOf(today()))],
     ["Thêm", "Thêm"],
     ["Nhập", "Ghi khoản chi"],
   ] as const) {
