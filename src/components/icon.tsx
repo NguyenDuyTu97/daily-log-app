@@ -1,8 +1,12 @@
-const PATHS = {
+export const ICON_PATHS = {
   plus: "M12 5v14 M5 12h14",
   calendar: "M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5",
   chart: "M5 20V11 M12 20V4 M19 20v-6",
   menu: "M4 7h16 M4 12h16 M4 17h16",
+  retry: "M20 12a8 8 0 1 1-2.3-5.6 M20 4v5h-5",
+  morning: "M3 19h18 M7 19a5 5 0 0 1 10 0 M12 6v4 M5 11l2 2 M19 11l-2 2",
+  noon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M19 5l-1.5 1.5 M6.5 17.5L5 19",
+  evening: "M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z",
   save: "M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6",
   back: "M9 7l-5 5 5 5 M4 12h16",
   mail: "M3 6h18v12H3z M3 7l9 7 9-7",
@@ -11,9 +15,13 @@ const PATHS = {
   signOut: "M10 4H4v16h6 M9 12h11 M16 8l4 4-4 4",
 };
 
-export type IconName = keyof typeof PATHS;
+export type IconName = keyof typeof ICON_PATHS;
 
 export function Icon({ name }: { name: IconName }) {
+  return <IconPath d={ICON_PATHS[name]} />;
+}
+
+export function IconPath({ d }: { d: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -27,7 +35,7 @@ export function Icon({ name }: { name: IconName }) {
       strokeLinejoin="round"
       className="flex-none"
     >
-      <path d={PATHS[name]} />
+      <path d={d} />
     </svg>
   );
 }

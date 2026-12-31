@@ -12,6 +12,17 @@ export function today(now: Date = new Date()): string {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+export function isDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
+/** "2026-12-29" → "29/12/2026" */
+export function formatDate(date: string): string {
+  return date.split("-").reverse().join("/");
+}
+
 export function monthOf(date: string): string {
   return date.slice(0, 7);
 }

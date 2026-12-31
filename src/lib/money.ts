@@ -10,6 +10,11 @@ export function parseThousands(input: string): number | null {
   return amount > 0 && amount <= MAX_AMOUNT ? amount : null;
 }
 
+/** Bỏ mọi ký tự không dùng được trong ô tiền. */
+export function keepAmountChars(input: string): string {
+  return input.replace(/[^\d.,]/g, "");
+}
+
 export function formatMoney(amount: number): string {
   return `${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}đ`;
 }

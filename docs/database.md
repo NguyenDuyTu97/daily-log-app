@@ -47,7 +47,7 @@ erDiagram
 
 | Cột | Kiểu | Ghi chú |
 | --- | --- | --- |
-| `id` | uuid | Khoá chính, **do app tạo** khi mở form |
+| `id` | uuid | Khoá chính, **do app tạo** khi bấm Lưu lần đầu |
 | `user_id` | uuid | |
 | `spent_on` | date | Ngày chi |
 | `day_part` | text, có thể trống | `morning`, `noon`, `evening` |

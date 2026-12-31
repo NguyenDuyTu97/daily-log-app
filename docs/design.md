@@ -104,7 +104,7 @@ Log lỗi chỉ ghi mã lỗi và tên thao tác, không ghi số tiền, nội 
 
 ### Lưu khoản chi (F1)
 
-1. Mở form thì tạo sẵn một `id`.
+1. Form khoá tới khi trang tải xong phần xử lý, để ngày đang hiện luôn là ngày sẽ lưu. Lần bấm Lưu đầu tiên tạo một `id`.
 2. Bấm Lưu: nút khoá lại tới khi có kết quả.
 3. Server kiểm tra rồi upsert theo `id`.
 4. Thành công: xoá nội dung và số tiền, giữ ngày, buổi, danh mục, tạo `id` mới, con trỏ về ô nội dung, danh sách trong ngày cập nhật.

@@ -1,37 +1,20 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { env, testUser } from "../env";
-
-const connect = () =>
-  createClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"), {
-    auth: { persistSession: false },
-  });
+import { connect } from "../supabase";
+import { userA, userB } from "./clients";
 
 const PREFIX = `test ${crypto.randomUUID().slice(0, 8)}`;
-let a: SupabaseClient;
-let b: SupabaseClient;
-let userA: string;
+const a = userA.client;
+const b = userB.client;
 let categoryA: string;
 
-async function signIn(key: "A" | "B") {
-  const client = connect();
-  const { data, error } = await client.auth.signInWithPassword(testUser(key));
-  if (error) throw error;
-  return { client, id: data.user.id };
-}
-
 beforeAll(async () => {
-  const [sessionA, sessionB] = await Promise.all([signIn("A"), signIn("B")]);
-  a = sessionA.client;
-  b = sessionB.client;
-  userA = sessionA.id;
   const { data, error } = await a.from("categories").insert({ name: `${PREFIX} của A` }).select("id").single();
   if (error) throw error;
   categoryA = data.id;
 });
 
 afterAll(async () => {
-  await Promise.all([a, b].map((client) => client?.from("categories").delete().like("name", `${PREFIX}%`)));
+  await Promise.all([a, b].map((client) => client.from("categories").delete().like("name", `${PREFIX}%`)));
 });
 
 test("F4.1 tài khoản mới có sẵn 8 danh mục ban đầu", async () => {
@@ -72,7 +55,7 @@ test("F7.4 B không sửa, xoá được danh mục của A", async () => {
 });
 
 test("F7.4 B không tạo được danh mục trong sổ của A", async () => {
-  const { error } = await b.from("categories").insert({ name: `${PREFIX} giả mạo`, user_id: userA });
+  const { error } = await b.from("categories").insert({ name: `${PREFIX} giả mạo`, user_id: userA.id });
   expect(error?.code).toBe("42501");
 });
 
